@@ -1,0 +1,82 @@
+# FS + AllTracker episode — UCSD recording GRASP (seg1 raw 6550-7049, ~17 s). Robotic
+# cholecystectomy, side-by-side stereo, NO calibration (see UCSD_SURGERY.md).
+#
+# ⚠️ EXPERIMENTAL — THE CAMERA MOVES DURING THE GRASP. Timeline (image-measured):
+#   6550-6675   parked rest, camera still (1.2 px/4 s) — the quiet frame-0 state
+#   6675-6790   REGRASP: the parked grasper releases, reopens, grips the gallbladder fundus
+#   6790-6910   RETRACTION + the ENDOSCOPE MOVES IN AND ROTATES (64-81 px/4 s — 20-50x the
+#               worst accepted clip). The static-camera assumption is broken here: expect the
+#               frame-0 cloud to invalidate heavily and the recon to degrade after ~6790.
+#   6910-7049   settled new view: gallbladder held retracted, hook cautery dissecting
+# Built anyway as a stress test at the user's request — the acceptance question is how much of
+# the grasp survives, not whether the physics can trust it. max_disp is RAISED vs the standard
+# 0.06 because camera translation adds apparent displacement to every point.
+#
+# Annotation (after extraction):
+#   conda run -n sam3 python reconstruction/pipeline/sam3_track_web.py --clip UCSD_grasp_a
+#   - segment the instruments as instances (grasper, hook cautery; appearance changes across the
+#     camera move — re-seed with POS clicks after ~6910 if propagation drifts; LOCK before
+#     propagating). NB a "MOVE GRIP" UI popup sits inside the content near raw 6650.
+#   - use the "＋ grasp" brush to paint the PULLED GALLBLADDER TISSUE (not the tool) on the
+#     frames where it is actively held (~6775-6910) -> grasp_labels/, consumed by
+#     derive_grasp_from_motion.py --grasp_region (the P2_6_grasp_a recipe).
+#
+# Build:  python reconstruction/pipeline/extract_clip_sbs.py --config reconstruction/pipeline/configs/ucsd_grasp_a.yaml
+#         python reconstruction/pipeline/build_episode.py --config reconstruction/pipeline/configs/ucsd_grasp_a.yaml
+name: UCSD_grasp_a
+
+window:
+  video: ucsd/Robotic Cholecystectomy - Unedited-00.00.00.000-00.05.13.115-seg1.mp4
+  surgery: UCSD_seg1
+  organ: gallbladder
+  start: 6550 # parked rest, ~4 s before the regrasp
+  num: 500 # raw 6550..7049
+  step: 1
+  split_col: 640
+  content_top: 150
+  content_h: 684
+  out_h: 512
+  dy_shift: -1.21
+
+depth:
+  fx: 658.5
+  baseline_m: 0.0055
+
+alltracker:
+  keyframes: [0, 250, 497]
+  image_size: 512
+
+recon:
+  every_frame: false
+  stride: 1
+  cov_radius: 5
+  min_vis: 0.5
+  depth_min: 0.05
+  depth_max: 0.30
+  hysteresis: 3
+  prune_r: 0.006
+  prune_minnb: 4
+
+episode:
+  scale: 10.0
+  num_points: 0
+  jaw: on # grasp active
+  max_disp: 0.12 # RAISED from 0.06: camera translation displaces everything; the standard
+                 # gate would invalidate the whole post-move cloud
+  max_jump: 0.02 # likewise raised from 0.01 (camera pan adds per-frame apparent motion)
+  smooth: 5
+  out: reference_episode_UCSD_grasp_a_fsat.h5
+
+seg:
+  source: sam
+
+tooltip:
+  enabled: true
+  freeze: false # MOVING grasp
+  radius: 0.06
+  min_nb: 8
+  min_oct: 5
+
+view:
+  port: 8080
+  tool_tip: 0.02

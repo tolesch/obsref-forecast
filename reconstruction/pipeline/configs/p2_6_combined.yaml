@@ -1,0 +1,63 @@
+# FS + AllTracker episode — P2_6 COMBINED passive+manipulation (raw 7399-9315, ~32 s).
+# THE COMPOSED-TWIN CLIP: ~8.5 breathing cycles of pure physiology (7399-9020, the extended
+# passive window) -> grasper enters ~9110 -> verified grasp ~9150-9230 -> release; camera
+# static throughout (pan starts ~9320). One continuously tracked cloud so the physiology
+# prior can be FITTED ON THE PRELUDE and composed with grasp-driven physics on the same
+# points, same camera, no re-registration.
+#
+# Masks: merged from the two source clips (P2_6_passive 7399-9020 incl. the SAM3-propagated
+# gap 8916-9020; P2_6_grasp_a 9021-9315 with labels 3<->4 SWAPPED to keep one id per
+# instrument — passive convention: 3 = centre jaw instrument, 4 = top-edge tool).
+# grasp_labels 9021-9315 copied from P2_6_grasp_a.
+#
+# Build:  python reconstruction/pipeline/extract_clip.py --config reconstruction/pipeline/configs/p2_6_combined.yaml
+#         (mask merge — see reconstruction/pipeline/merge scripts / session notes; no annotator pass needed)
+#         python reconstruction/pipeline/build_episode.py --config reconstruction/pipeline/configs/p2_6_combined.yaml --skip_existing
+name: P2_6_combined
+
+window:
+  raw_dir: stereomis/P2_6
+  video_file: IFBS_ENDOSCOPE-part0006.mp4
+  start: 7399 # odd; same start as P2_6_passive
+  num: 1917 # raw 7399..9315 = passive(1622) + grasp_a(295), contiguous
+  step: 1
+
+alltracker:
+  # 0/505/1009/1514 = the passive keyframes; 1711 = tool entry (raw 9110); 1768 = mid-grasp
+  # (raw 9167, grasp_a's middle keyframe) for tissue revealed by the tenting; 1914 = end-3.
+  keyframes: [0, 505, 1009, 1514, 1711, 1768, 1914]
+  image_size: 512
+
+recon:
+  every_frame: false
+  stride: 1
+  cov_radius: 5
+  min_vis: 0.5
+  depth_min: 0.05
+  depth_max: 0.30
+  hysteresis: 3
+  prune_r: 0.006
+  prune_minnb: 4
+
+episode:
+  scale: 10.0
+  num_points: 0
+  jaw: on # grasp active in the last 295 frames
+  max_disp: 0.06
+  max_jump: 0.01
+  smooth: 5
+  out: reference_episode_P2_6_combined_fsat.h5
+
+seg:
+  source: sam
+
+tooltip:
+  enabled: true
+  freeze: false # MOVING grasp -> per-frame tool tip
+  radius: 0.06
+  min_nb: 8
+  min_oct: 5
+
+view:
+  port: 8080
+  tool_tip: 0.02

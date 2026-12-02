@@ -1,0 +1,89 @@
+# Sources of the released clip files in the reference stage (<reference>/episodes/).
+# export_clips.py builds data/clips, data/clips_prefix and data/passive from these.
+#
+# Points: /subsamples/n2000_stable/indices of the episode. Grasp set: the episode's
+# /boundary/grasp_ids, or those of grasp_episode where given. fit_end = T // 2.
+
+pilots: [openh_ep000747, p2_6_grasp_a, p3_manip_long]
+
+clips:
+  openh_ep000358:
+    episode: reference_episode_OPENH_ep000358_VDAT_raw2134-3224.h5
+    dataset: Open-H
+    surgery: OPENH_50683d70
+  openh_ep000712:
+    episode: reference_episode_OPENH_ep000712_VDAT_raw794-1280.h5
+    dataset: Open-H
+    surgery: OPENH_d18f63e4
+  openh_ep000747:
+    episode: reference_episode_OPENH_ep000747_VDAT_raw1496-2446.h5
+    dataset: Open-H
+    surgery: OPENH_e01b26f6
+  openh_ep001639:
+    episode: reference_episode_OPENH_ep001639_VDAT_raw1842-2094.h5
+    dataset: Open-H
+    surgery: OPENH_6b6deb84
+  openh_ep001642:
+    episode: reference_episode_OPENH_ep001642_VDAT_raw3574-3994.h5
+    dataset: Open-H
+    surgery: OPENH_6b6deb84
+  openh_ep002181:
+    episode: reference_episode_OPENH_ep002181_VDAT_raw2804-3116.h5
+    dataset: Open-H
+    surgery: OPENH_49d13bd4
+  openh_ep002637:
+    episode: reference_episode_OPENH_ep002637_VDAT_raw974-1290.h5
+    dataset: Open-H
+    surgery: OPENH_f5676962
+  openh_ep002858a:
+    episode: reference_episode_OPENH_ep002858a_VDAT_raw140-570.h5
+    dataset: Open-H
+    surgery: OPENH_744a0280
+  openh_ep002858b:
+    episode: reference_episode_OPENH_ep002858b_VDAT_raw3056-6834.h5
+    dataset: Open-H
+    surgery: OPENH_744a0280
+  p2_6_grasp_a:
+    episode: reference_episode_P2_6_grasp_a_fsat_grip120-200.h5
+    # The annotated grasp region lives in the untrimmed episode this clip was cut from.
+    grasp_episode: reference_episode_P2_6_grasp_a_fsat_raw9021-9315.h5
+    dataset: StereoMIS
+    surgery: StereoMIS_P2
+    times: video
+    attributes:
+      tool_revision: marks_drive 2026-09-09
+      tool_selection: derive_from_marks smooth=5; 4 jaw lines on P2_6_combined (raw7399-9315), window indices 1742-1821 = raw 9141-9220; see marks_drive_decision.json
+  p3_manip_long:
+    episode: reference_episode_P3_manip_long_fsat_raw8975-9963.h5
+    dataset: StereoMIS
+    surgery: StereoMIS_P3
+    times: video
+  ucsd_grasp_a:
+    episode: reference_episode_UCSD_grasp_a_VDAT_raw6754-6892.h5
+    dataset: UCSD
+    surgery: UCSD
+
+# Frame times of the StereoMIS clips: sorted packet timestamps of the source video,
+# starting at the clip's first raw frame (timestamps.py).
+video_times:
+  p2_6_grasp_a: {video: P2_6/IFBS_ENDOSCOPE-part0006.mp4, start: 9141, frames: 80}
+  p3_manip_long: {video: P3/video.mp4, start: 8975, frames: 989}
+
+passive:
+  episode: reference_episode_P3_passive_full_fsat_raw1-5999.h5
+  # Decoded frame timestamps of raw frames 1..5999 (timestamps.py).
+  video: P3/video.mp4
+  start: 1
+  frames: 5999
+  # SHA-256 of the episode as frozen for the paper (see ORIGINAL_SHA256 of the reference stage)
+  # and of the locked study protocol (neural-xpbd outputs/paper_v9_periodic/decision.json).
+  source_sha256: f88b0034cf0e0faad7c4ee024468ffe86c5fdecdbc87c0deec5b9f29facb56f7
+  protocol_sha256: 9beb51ab8ebff32f94196cadb8c6bfd918fb8b5347af2c6eaf4e64f086b0e6b9
+  continuity:
+    median_jump_mm_threshold: 2.0
+    median_jump_local_factor: 10.0
+    timestamp_gap_seconds: 0.1
+    local_half_window_frames: 60
+  training_seconds: [3.0, 6.0, 10.0, 17.0, 27.0, 37.0]
+  forecast_seconds: 13.0
+  cutoff_offsets_from_span_end_seconds: [39.0, 26.0, 13.0]

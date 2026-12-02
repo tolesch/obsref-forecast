@@ -1,0 +1,20 @@
+# downloaded data and fits (see README)
+data/clips/
+data/clips_prefix/
+data/passive/*.h5
+data/figures/
+data/episodes/
+checkpoints/
+MANIFEST.sha256
+obsref-forecast-data.tar
+obsref-raw.zip
+obsref-reference.zip
+obsref-raw/
+obsref-reference/
+work/
+external/
+# generated
+outputs/
+__pycache__/
+*.pyc
+.pytest_cache/

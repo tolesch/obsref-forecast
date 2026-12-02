@@ -1,0 +1,77 @@
+{
+  "_comment": "Numbers as printed in arXiv:2610.14191 v1. scripts/check_results.py recomputes each from outputs/ and checkpoints/ and compares at the printed precision (decimals are strings to keep that precision).",
+  "V-B": {
+    "3-D ours / persistence, median": "0.912",
+    "3-D ours / persistence, 95% low": "0.787",
+    "3-D ours / persistence, 95% high": "1.070",
+    "3-D ours / persistence, clips improved": 8,
+    "3-D ours / tool ridge, median": "0.955",
+    "3-D ours / tool ridge, 95% low": "0.911",
+    "3-D ours / tool ridge, 95% high": "1.048",
+    "3-D ours / tool ridge, clips improved": 8,
+    "2-D ours / persistence, median": "0.871",
+    "2-D ours / persistence, 95% low": "0.609",
+    "2-D ours / persistence, 95% high": "1.000",
+    "2-D ours / persistence, clips improved": 9,
+    "2-D ours / 2-D-fitted ridge, median": "0.948",
+    "2-D ours / 2-D-fitted ridge, 95% low": "0.890",
+    "2-D ours / 2-D-fitted ridge, 95% high": "1.051",
+    "2-D ours / 2-D-fitted ridge, clips improved": 8,
+    "SM-P2 ours / persistence": "0.718",
+    "SM-P3 ours / persistence": "0.677",
+    "SM-P2 and SM-P3 beat tool ridge": 2,
+    "OH-747 3-D error, ours": "14.89",
+    "OH-747 3-D error, persistence": "11.91",
+    "OH-747 2-D error (px), ours": "24.35",
+    "OH-747 2-D error (px), persistence": "24.96",
+    "OH-747 depth share of added squared error (%)": 97
+  },
+  "Fig. 3": {
+    "SM-P3 fitted grip adherence": "0.906"
+  },
+  "Table I": {
+    "SM-P2 Persistence": "1.000", "SM-P3 Persistence": "1.000", "OH-747 Persistence": "1.000",
+    "SM-P2 Physics only (ours)": "0.718", "SM-P3 Physics only (ours)": "0.677", "OH-747 Physics only (ours)": "1.251",
+    "SM-P2 Joint hybrid": "0.893", "SM-P3 Joint hybrid": "0.828", "OH-747 Joint hybrid": "1.296",
+    "SM-P2 Sequential, unrestricted": "1.333", "SM-P3 Sequential, unrestricted": "0.725", "OH-747 Sequential, unrestricted": "1.338",
+    "SM-P2 Physics + periodic (ours)": "0.731", "SM-P3 Physics + periodic (ours)": "0.668", "OH-747 Physics + periodic (ours)": "1.189",
+    "SM-P2 Sequential, nested": "0.729", "SM-P3 Sequential, nested": "0.716", "OH-747 Sequential, nested": "1.205"
+  },
+  "V-C": {
+    "SM-P2 ratio over 3 initializations, min": "0.716",
+    "SM-P2 ratio over 3 initializations, max": "0.718",
+    "SM-P3 ratio over 3 initializations, min": "0.677",
+    "SM-P3 ratio over 3 initializations, max": "0.681",
+    "OH-747 ratio over 3 initializations, min": "1.245",
+    "OH-747 ratio over 3 initializations, max": "1.252",
+    "SM-P2 prefix-selected surface": "0.813",
+    "SM-P3 prefix-selected surface": "0.689",
+    "OH-747 prefix-selected surface": "1.233"
+  },
+  "V-D": {
+    "pilots where physics + periodic beats physics": 2,
+    "pilots where nested beats physics": 1,
+    "pilots where joint hybrid is worse than its physics": 3,
+    "pilots where unrestricted sequential is worse than physics": 3,
+    "pilots where both selected variants beat joint hybrid": 3,
+    "2-D: pilots where physics + periodic beats physics": 1,
+    "2-D: pilots where joint hybrid and nested are both worse than physics": 3,
+    "passive median ratio, 3 s observed": "5.540",
+    "passive median ratio, 37 s observed": "0.489",
+    "passive ratio at 37 s, min": "0.439",
+    "passive ratio at 37 s, max": "1.312",
+    "passive starts improved at 37 s": 2,
+    "passive linear median ratio, 37 s": "0.864",
+    "passive prefix-selected median ratio, 37 s": "0.537",
+    "SM-P2 fitted cycles in prefix": "0.50",
+    "OH-747 fitted cycles in prefix": "1.19",
+    "SM-P3 fitted cycles in prefix": "2.47",
+    "pilot frequency estimates at a band boundary": 3
+  },
+  "V-E": {
+    "fit time, min (minutes)": "2.3",
+    "fit time, max (minutes)": "103.8",
+    "fit time, median (minutes)": "17.7",
+    "peak GPU memory (GiB)": "0.54"
+  }
+}

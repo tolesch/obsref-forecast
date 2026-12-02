@@ -1,0 +1,62 @@
+# FS + AllTracker episode — P2_6 GRASP A (raw 9021-9315, ~5 s). Bowel/omentum, surgery 2.
+# A fenestrated grasper enters from the left at ~raw 9110, closes on a tissue fold at ~9150 and
+# tents/pulls it until ~9230, then releases and retreats. The window adds ~90 frames (1.5 s) of
+# pre-contact rest before the grasp so the fitter has a quiet frame-0 state.
+#
+# THE CLEANEST GRASP CLIP IN THE SET. Median net camera drift over a 1-breath window is 0.81 px
+# (320-wide image) vs 5.19 for P3_manip_long and 16.0 for P2_7_grasp — the tool sweep that
+# inflates naive flow estimates is rejected by the median. The camera pan starts at raw ~9320,
+# which is why the window ends at 9315.
+# (Camera motion measured from the IMAGES: P2_6's groundtruth.txt is glitched in this segment.)
+#
+# Build:  python reconstruction/pipeline/extract_clip.py --config reconstruction/pipeline/configs/p2_6_grasp_a.yaml
+#         conda run -n sam3 python reconstruction/pipeline/sam3_track_web.py --clip P2_6_grasp_a
+#         python reconstruction/pipeline/build_episode.py --config reconstruction/pipeline/configs/p2_6_grasp_a.yaml
+name: P2_6_grasp_a
+
+window:
+  raw_dir: stereomis/P2_6
+  video_file: IFBS_ENDOSCOPE-part0006.mp4
+  start: 9021 # odd -> has a GT tool mask; ~1.5 s before contact
+  num: 295 # raw 9021..9315; ends just before the camera pan at ~9320
+  step: 1
+
+alltracker:
+  keyframes: [0, 146, 292]
+  image_size: 512
+
+recon:
+  legacy_seeding: true # seeding of the original build (reproduces its recon bit for bit)
+  every_frame: false
+  stride: 1
+  cov_radius: 5
+  min_vis: 0.5
+  depth_min: 0.05
+  depth_max: 0.30
+  hysteresis: 3
+  prune_r: 0.006
+  prune_minnb: 4
+
+episode:
+  scale: 10.0
+  num_points: 0
+  jaw: on # grasp active (manipulation)
+  max_disp: 0.06
+  max_jump: 0.01
+  smooth: 5
+  band_despike: 0 # whole tool rim hidden, as in the build the SM-P2 clip was cut from
+  out: reference_episode_P2_6_grasp_a_fsat.h5
+
+seg:
+  source: sam # tool masks from the SAM3 annotator (P2 deeplab is invalid — different surgery)
+
+tooltip:
+  enabled: true
+  freeze: false # MOVING grasp -> per-frame tool tip drives the physics
+  radius: 0.06
+  min_nb: 8
+  min_oct: 5
+
+view:
+  port: 8080
+  tool_tip: 0.02

@@ -1,0 +1,18 @@
+# The twelve grasp clips of the paper (Sec. IV-A). `tag` names the files under
+# data/ and checkpoints/; `label` is the name used in the paper. Surgery ids,
+# units and the fitting cutoff are stored in each clip file.
+# Pilots are the three clips used for the initialization, surface-selection and
+# periodic-residual diagnostics (Sec. IV-D).
+clips:
+  - {tag: openh_ep000358,  label: OH-358,   dataset: Open-H}
+  - {tag: openh_ep000712,  label: OH-712,   dataset: Open-H}
+  - {tag: openh_ep000747,  label: OH-747,   dataset: Open-H,    pilot: true}
+  - {tag: openh_ep001639,  label: OH-1639,  dataset: Open-H}
+  - {tag: openh_ep001642,  label: OH-1642,  dataset: Open-H}
+  - {tag: openh_ep002181,  label: OH-2181,  dataset: Open-H}
+  - {tag: openh_ep002637,  label: OH-2637,  dataset: Open-H}
+  - {tag: openh_ep002858a, label: OH-2858a, dataset: Open-H}
+  - {tag: openh_ep002858b, label: OH-2858b, dataset: Open-H}
+  - {tag: p2_6_grasp_a,    label: SM-P2,    dataset: StereoMIS, pilot: true}
+  - {tag: p3_manip_long,   label: SM-P3,    dataset: StereoMIS, pilot: true}
+  - {tag: ucsd_grasp_a,    label: UCSD,     dataset: UCSD}
